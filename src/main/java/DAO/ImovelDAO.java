@@ -11,7 +11,7 @@ public class ImovelDAO extends BaseDAO{
 
     public void cadastrarImovel (String tipo, String descricao, String regiao, String endereco, double areaM2) {
 
-        String sql = "{ call cadastrar_imovel(?, ?, ?, ?, ?) }";
+        String sql = "call cadastrar_imovel(?, ?, ?, ?, ?)";
 
         // Converte o double areaM2 para BigDecimal
         BigDecimal bigDecimalAreaM2 = BigDecimal.valueOf(areaM2);
@@ -61,6 +61,8 @@ public class ImovelDAO extends BaseDAO{
                 imovel.setDisponivelAluguel(rs.getBoolean("disponivel_aluguel"));
                 //
                 imoveisDisponiveis.add(imovel);
+
+                System.out.println("Operação realizada com sucesso.");
             }
         } catch (SQLException e) {
             System.err.println("Erro ao listar imóveis disponíveis: " + e.getMessage());

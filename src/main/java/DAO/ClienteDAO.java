@@ -11,7 +11,7 @@ public class ClienteDAO extends BaseDAO{
 
     public void cadastrarCliente (String cpf, String nome, String email) {
 
-        String sql = "{ call cadastrar_cliente(?, ?, ?) }";
+        String sql = "call cadastrar_cliente(?, ?, ?)";
 
         try {
             Connection conn = this.con();
@@ -66,6 +66,9 @@ public class ClienteDAO extends BaseDAO{
                     cliente.setNome(rs.getString("nome"));
                     cliente.setEmail(rs.getString("email"));
             }
+
+            System.out.println("Operação realizada com sucesso.");
+
         } catch (SQLException e) {
             System.err.println("Erro ao listar clientes com mais contratos: " + e.getMessage());
         }

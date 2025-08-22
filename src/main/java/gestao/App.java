@@ -3,19 +3,25 @@ package gestao;
 import DAO.ClienteDAO;
 import DAO.ContratoAluguelDAO;
 import DAO.ImovelDAO;
+import entidade.ContratoAluguel;
+import entidade.Imovel;
 
 public class App
 {
     public static void main( String[] args )
     {
 
-        // testando o cadastro
-        //ImovelDAO dao = new ImovelDAO();
-        //System.out.println(dao.getDisponiveisAluguel());
-        //dao.cadastrarImovel("casa", "Lindo", "Aventureiro", "rua n, 67954", 89.09);
+        // objetos das classes
 
+        ImovelDAO iml = new ImovelDAO();
+        ClienteDAO clt = new ClienteDAO();
+        ContratoAluguelDAO cna = new ContratoAluguelDAO();
 
         // cadastros
+
+        iml.cadastrarImovel("casa", "Lindo", "Aventureiro", "rua n, 67954", 89.09);
+        clt.cadastrarCliente("12345678910", "Cholito", "cholito@gmail.com");
+
 
 
         // listagens

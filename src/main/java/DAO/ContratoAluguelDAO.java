@@ -37,6 +37,8 @@ public class ContratoAluguelDAO extends BaseDAO{
                 contratoAtivo.setAtivo(rs.getBoolean("ativo"));
                 //
                 contratosAtivos.add(contratoAtivo);
+
+                System.out.println("Operação realizada com sucesso.");
             }
         } catch (SQLException e) {
             System.err.println("Erro ao listar contratos ativos: " + e.getMessage());
@@ -78,6 +80,9 @@ public class ContratoAluguelDAO extends BaseDAO{
                 System.out.println(contratoExpirando.getId());
                 System.out.println(contratoExpirando.getAtivo());
             }
+
+            System.out.println("Operação realizada com sucesso.");
+
         } catch (SQLException e) {
             System.err.println("Erro ao listar contratos ativos: " + e.getMessage());
         }
