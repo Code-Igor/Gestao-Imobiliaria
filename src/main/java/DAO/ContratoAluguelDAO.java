@@ -1,0 +1,86 @@
+package DAO;
+
+import entidade.ContratoAluguel;
+import entidade.Imovel;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ContratoAluguelDAO extends BaseDAO{
+
+    public  void cadastrarContratoAluguel () {}
+
+    public List<ContratoAluguel> getContratosAtivos() {
+
+        String sql = "SELECT id_contrato, id_cliente, id_imovel, valor, data_inicio, data_fim, ativo FROM CONTRATO_ALUGUEL WHERE ativo = TRUE";
+
+        List<ContratoAluguel> contratosAtivos = new ArrayList<>();
+
+        try {
+            Connection conn = this.con();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                ContratoAluguel contratoAtivo = new ContratoAluguel();
+                contratoAtivo.setId(rs.getLong("id_contrato"));
+                contratoAtivo.setId(rs.getLong("id_cliente"));
+                contratoAtivo.setId(rs.getLong("id_imovel"));
+                contratoAtivo.setValor(rs.getDouble ("valor"));
+                contratoAtivo.setDataInicio(rs.getTimestamp("data_inicio"));
+                contratoAtivo.setDataFim(rs.getTimestamp("data_fim"));
+                contratoAtivo.setAtivo(rs.getBoolean("ativo"));
+                //
+                contratosAtivos.add(contratoAtivo);
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao listar contratos ativos: " + e.getMessage());
+        }
+        return contratosAtivos;
+    }
+
+
+    public List<ContratoAluguel> getContratosExpirando () {
+
+        String sql = "SELECT\n" +
+                "    *\n" +
+                "FROM\n" +
+                "    CONTRATO_ALUGUEL\n" +
+                "WHERE\n" +
+                "    data_fim BETWEEN CURRENT_DATE AND (CURRENT_DATE + INTERVAL '30 days');";
+
+        List<ContratoAluguel> contratosExpirando = new ArrayList<>();
+
+
+        try {
+            Connection conn = this.con();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                ContratoAluguel contratoExpirando = new ContratoAluguel();
+                contratoExpirando.setId(rs.getLong("id_contrato"));
+                contratoExpirando.setId(rs.getLong("id_cliente"));
+                contratoExpirando.setId(rs.getLong("id_imovel"));
+                contratoExpirando.setValor(rs.getDouble ("valor"));
+                contratoExpirando.setDataInicio(rs.getTimestamp("data_inicio"));
+                contratoExpirando.setDataFim(rs.getTimestamp("data_fim"));
+                contratoExpirando.setAtivo(rs.getBoolean("ativo"));
+                //
+                contratosExpirando.add(contratoExpirando);
+
+                System.out.println(contratoExpirando.getId());
+                System.out.println(contratoExpirando.getAtivo());
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao listar contratos ativos: " + e.getMessage());
+        }
+        return contratosExpirando;
+    }
+}
