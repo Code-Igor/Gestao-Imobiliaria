@@ -4,9 +4,9 @@
 
 | Equipe   | Email    |
 |----------|----------|
-| Igor  | Email igor.lopes@univille.br |
-| Denis  | Email denis.crusado@univille.br  |
-| Caio  | Email caio.grubba@univille.br |
+| Igor  | Email: igor.lopes@univille.br |
+| Denis  | Email: denis.crusado@univille.br  |
+| Caio  | Email: caio.grubba@univille.br |
 
 ## Configurações
 
