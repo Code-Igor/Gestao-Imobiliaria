@@ -15,10 +15,6 @@
 | Banco de Dados | PostgreSQL|
 
 
-## Diagrama de classe da UML
-
-## Diagrama MER
-
 ## Instruções SQL
 
 Criação do database e tabelas.
