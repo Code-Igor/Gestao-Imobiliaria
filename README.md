@@ -23,6 +23,7 @@
 
 Criação do database e tabelas.
 ```SQL
+
 create database  gestao_imobiliaria;
 
 
@@ -38,6 +39,38 @@ CREATE TABLE IMOVEL (
     data_criacao TIMESTAMP WITH TIME ZONE DEFAULT NOW()
     
 );
+
+ALTER TABLE IMOVEL
+ADD COLUMN disponivel_aluguel BOOLEAN DEFAULT TRUE;
+
+-- automatizando a disponibilidade
+CREATE OR REPLACE FUNCTION atualizar_disponibilidade_imovel()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- se um contrato foi INSERIDO ou ATUALIZADO
+    IF (TG_OP = 'INSERT' OR TG_OP = 'UPDATE') THEN
+        -- marca o imóvel como INDISPONÍVEL
+        UPDATE IMOVEL
+        SET disponivel_aluguel = FALSE
+        WHERE id_imovel = NEW.id_imovel;
+        RETURN NEW;
+    END IF;
+
+    -- se um contrato foi DELETADO
+    IF (TG_OP = 'DELETE') THEN
+        --	marca o imóvel como DISPONÍVEL novamente
+        UPDATE IMOVEL
+        SET disponivel_aluguel = TRUE
+        WHERE id_imovel = OLD.id_imovel;
+        RETURN OLD;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_atualizar_disponibilidade
+AFTER INSERT OR DELETE ON CONTRATO_ALUGUEL
+FOR EACH ROW
+EXECUTE FUNCTION atualizar_disponibilidade_imovel();
 
 
 CREATE TABLE CLIENTE (
@@ -61,6 +94,20 @@ CREATE TABLE CONTRATO_ALUGUEL (
     CONSTRAINT fk_imovel FOREIGN KEY (id_imovel) references imovel (id_imovel)
 );
 
+
+-- funcao para dar o valor a coluna ativo automaticamente de acordo com cada atualização na tabela
+CREATE OR REPLACE FUNCTION atualizar_contrato_ativo()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.ativo = (NEW.data_fim >= CURRENT_DATE);
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_atualizar_contrato_ativo
+BEFORE INSERT OR UPDATE ON CONTRATO_ALUGUEL
+FOR EACH ROW
+EXECUTE FUNCTION atualizar_contrato_ativo();
 ```
 
 Inserção de registros.
