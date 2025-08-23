@@ -1,7 +1,7 @@
 package entidade;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
+
 
 public class ContratoAluguel {
     private long id;
@@ -36,4 +36,18 @@ public class ContratoAluguel {
 
     public void setAtivo(boolean ativo) {this.ativo = ativo;}
     public boolean getAtivo() {return ativo;}
+
+
+    @Override
+    public String toString() {
+        return "Contrato ALuguel{" +
+                "id=" + id +
+                ", clienteId='" + clienteId + '\'' +
+                ", imovelId='" + imovelId + '\'' +
+                ", valor='" + valor + '\'' +
+                ", dataInicio='" + dataInicio + '\'' +
+                ", dataFim='" + dataFim + '\'' +
+                ", ativo='" + ativo + '\'' +
+                '}';
+    }
 }

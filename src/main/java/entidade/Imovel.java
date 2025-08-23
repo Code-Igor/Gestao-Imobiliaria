@@ -1,7 +1,6 @@
 package entidade;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
 
 public class Imovel {
 
@@ -42,4 +41,19 @@ public class Imovel {
 
     public void setDisponivelAluguel(boolean disponivelAluguel) {this.disponivelAluguel = disponivelAluguel;}
     public boolean getDisponivelAluguel (){return disponivelAluguel;}
+
+
+    @Override
+    public String toString() {
+        return "Imovel{" +
+                "id=" + id +
+                ", tipo='" + tipo + '\'' +
+                ", descricao='" + descricao + '\'' +
+                ", regiao='" + regiao + '\'' +
+                ", endereco='" + endereco + '\'' +
+                ", areaM2='" + areaM2 + '\'' +
+                ", dataCriacao='" + dataCriacao + '\'' +
+                ", disponivelAluguel='" + disponivelAluguel + '\'' +
+                '}';
+    }
 }

@@ -6,6 +6,8 @@ import DAO.ImovelDAO;
 import entidade.ContratoAluguel;
 import entidade.Imovel;
 
+import java.time.LocalDateTime;
+
 public class App
 {
     public static void main( String[] args )
@@ -21,6 +23,7 @@ public class App
 
         iml.cadastrarImovel("casa", "Lindo", "Aventureiro", "rua n, 67954", 89.09);
         clt.cadastrarCliente("12345678910", "Cholito", "cholito@gmail.com");
+        cna.cadastrarContratoAluguel(1,1,40000000.00, LocalDateTime.of(2025, 8, 22, 10, 0),LocalDateTime.of(2025, 8, 29, 10, 0));
 
 
 

@@ -1,18 +1,39 @@
 package DAO;
 
 import entidade.ContratoAluguel;
-import entidade.Imovel;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class ContratoAluguelDAO extends BaseDAO{
 
-    public  void cadastrarContratoAluguel () {}
+    public  void cadastrarContratoAluguel (long idCliente, long idImovel, double valor, LocalDateTime dataInicio, LocalDateTime dataFim) {
+
+        String sql = "call cadastrar_contrato_aluguel(?, ?, ?, ?, ?)";
+
+        try {
+            Connection conn = this.con();
+            CallableStatement stmt = conn.prepareCall(sql);
+
+            // parametros
+            stmt.setLong(1, idCliente);
+            stmt.setLong(2, idImovel);
+            stmt.setDouble(3, valor);
+            stmt.setObject(4,dataInicio,Types.TIMESTAMP);
+            stmt.setObject(5, dataFim, Types.TIMESTAMP);
+
+            // executa a procedure
+            stmt.execute();
+
+            System.out.println("Contrato cadastrado com sucesso!");
+
+        } catch (SQLException e) {
+            System.err.println("Erro ao cadastrar contrato: " + e.getMessage());
+        }
+    }
 
     public List<ContratoAluguel> getContratosAtivos() {
 
@@ -88,4 +109,7 @@ public class ContratoAluguelDAO extends BaseDAO{
         }
         return contratosExpirando;
     }
+
+
+
 }
