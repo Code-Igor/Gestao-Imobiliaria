@@ -3,6 +3,7 @@ package DAO;
 import entidade.ContratoAluguel;
 
 import java.sql.*;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.sql.Timestamp;
@@ -10,9 +11,13 @@ import java.time.LocalDateTime;
 
 public class ContratoAluguelDAO extends BaseDAO{
 
-    public  void cadastrarContratoAluguel (long idCliente, long idImovel, double valor, LocalDateTime dataInicio, LocalDateTime dataFim) {
+    public  void cadastrarContratoAluguel (long idCliente, long idImovel, double valor, String dataInicioStr, String dataFimStr) {
 
         String sql = "call cadastrar_contrato_aluguel(?, ?, ?, ?, ?)";
+
+        // fazendo as conversões
+        LocalDateTime dataInicio = LocalDateTime.parse(dataInicioStr);
+        LocalDateTime dataFim = LocalDateTime.parse(dataFimStr);
 
         try {
             Connection conn = this.con();
@@ -22,14 +27,16 @@ public class ContratoAluguelDAO extends BaseDAO{
             stmt.setLong(1, idCliente);
             stmt.setLong(2, idImovel);
             stmt.setDouble(3, valor);
-            stmt.setObject(4,dataInicio,Types.TIMESTAMP);
-            stmt.setObject(5, dataFim, Types.TIMESTAMP);
+            stmt.setObject(4, Timestamp.valueOf(dataInicio));
+            stmt.setObject(5, Timestamp.valueOf(dataFim));
 
             // executa a procedure
             stmt.execute();
 
             System.out.println("Contrato cadastrado com sucesso!");
 
+        } catch (DateTimeParseException e) { // verificando se o erro foi referente a data
+            System.err.println("Erro de formato de data: " + e.getMessage());
         } catch (SQLException e) {
             System.err.println("Erro ao cadastrar contrato: " + e.getMessage());
         }
@@ -58,9 +65,9 @@ public class ContratoAluguelDAO extends BaseDAO{
                 contratoAtivo.setAtivo(rs.getBoolean("ativo"));
                 //
                 contratosAtivos.add(contratoAtivo);
-
-                System.out.println("Operação realizada com sucesso.");
             }
+            System.out.println("Operação realizada com sucesso.");
+
         } catch (SQLException e) {
             System.err.println("Erro ao listar contratos ativos: " + e.getMessage());
         }
@@ -109,7 +116,4 @@ public class ContratoAluguelDAO extends BaseDAO{
         }
         return contratosExpirando;
     }
-
-
-
 }

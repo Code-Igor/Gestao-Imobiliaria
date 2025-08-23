@@ -61,9 +61,9 @@ public class ImovelDAO extends BaseDAO{
                 imovel.setDisponivelAluguel(rs.getBoolean("disponivel_aluguel"));
                 //
                 imoveisDisponiveis.add(imovel);
-
-                System.out.println("Operação realizada com sucesso.");
             }
+            System.out.println("Operação realizada com sucesso.");
+
         } catch (SQLException e) {
             System.err.println("Erro ao listar imóveis disponíveis: " + e.getMessage());
         }
