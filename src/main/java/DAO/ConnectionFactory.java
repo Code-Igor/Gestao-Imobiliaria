@@ -7,9 +7,9 @@ import java.sql.SQLException;
 public class ConnectionFactory {
 
     private static ConnectionFactory instance; //
-    private static final String user = "postgres"; // final para não mudar
-    private static final String password = "BancoIgor@24";
-    private static final String url = "jdbc:postgresql://localhost:5432/gestao_imobiliaria";
+    private static final String user = "seu_user"; // final para não mudar
+    private static final String password = "sua_senha";
+    private static final String url = "url_seu_banco";
 
     private ConnectionFactory() {} //
 
