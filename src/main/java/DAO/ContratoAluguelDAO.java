@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 
 public class ContratoAluguelDAO extends BaseDAO{
 
-    public  void cadastrarContratoAluguel (long idCliente, long idImovel, double valor, String dataInicioStr, String dataFimStr) {
+    public  void cadastrarContratoAluguel (int idCliente, int idImovel, double valor, String dataInicioStr, String dataFimStr) {
 
         String sql = "call cadastrar_contrato_aluguel(?, ?, ?, ?, ?)";
 
@@ -24,8 +24,8 @@ public class ContratoAluguelDAO extends BaseDAO{
             CallableStatement stmt = conn.prepareCall(sql);
 
             // parametros
-            stmt.setLong(1, idCliente);
-            stmt.setLong(2, idImovel);
+            stmt.setInt(1, idCliente);
+            stmt.setInt(2, idImovel);
             stmt.setDouble(3, valor);
             stmt.setObject(4, Timestamp.valueOf(dataInicio));
             stmt.setObject(5, Timestamp.valueOf(dataFim));

@@ -10,7 +10,6 @@ public class App
 {
     public static void main( String[] args )
     {
-
         // objetos das classes
         ImovelDAO iml = new ImovelDAO();
         ClienteDAO clt = new ClienteDAO();
